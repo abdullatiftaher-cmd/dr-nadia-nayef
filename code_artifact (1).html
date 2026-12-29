@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة الدكتورة ناديا نايف | لطب وتجميل الأسنان</title>
+    <meta name="description" content="عيادة الدكتورة ناديا نايف لطب وتجميل الأسنان - ابتسامة هوليود، زراعة الأسنان الفورية، تقويم الأسنان الشفاف، وعلاج الأسنان بأحدث التقنيات.">
+    
+    <!-- خط Cairo العصري من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        tealsoft: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        brandpink: {
+                            50: '#fdf2f8',
+                            500: '#ec4899',
+                            600: '#db2777',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* تنسيق سلايدر المقارنة (قبل وبعد) */
+        .ba-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1rem;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-image-after {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .ba-image-before-wrapper {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            border-left: 3px solid #ffffff;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.25);
+        }
+        .ba-image-before {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 100vw;
+            max-width: none;
+            object-fit: cover;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            transform: translate(50%, -50%);
+            width: 44px;
+            height: 44px;
+            background-color: #ffffff;
+            border: 3px solid #0d9488;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d9488;
+            cursor: ew-resize;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+            pointer-events: none;
+        }
+        .ba-slider-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 30;
+            margin: 0;
+        }
+
+        /* حركة ناعمة للزر العائم */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-ring 2.2s infinite;
+        }
+
+        /* تدرج لوني خفيف للواجهة */
+        .hero-gradient {
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #f0fdfa 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tealsoft-500 selection:text-white">
+
+    <!-- ==================== شريط التنقل العلوي (Sticky Navbar) ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار (يمكنك وضع ملف logo.png في نفس مجلد الموقع) -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <img src="logo.png" alt="شعار عيادة الدكتورة ناديا نايف" 
+                         class="h-12 w-auto object-contain rounded-lg"
+                         onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');">
+                    <div id="logo-fallback" class="hidden flex items-center gap-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-medical-600 to-tealsoft-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fa-solid fa-tooth text-xl"></i>
+                        </div>
+                        <div class="flex flex-col leading-tight">
+                            <span class="font-extrabold text-lg text-slate-800">د. ناديا نايف</span>
+                            <span class="text-xs font-medium text-tealsoft-600">لطب وتجميل الأسنان</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للحاسوب -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#home" class="hover:text-medical-600 transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-medical-600 transition-colors">خدماتنا</a>
+                    <a href="#before-after" class="hover:text-medical-600 transition-colors">قبل وبعد</a>
+                    <a href="#testimonials" class="hover:text-medical-600 transition-colors">آراء المرضى</a>
+                    <a href="#booking" class="hover:text-medical-600 transition-colors">احجز موعدك</a>
+                    <a href="#contact" class="hover:text-medical-600 transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- زر الحجز عبر واتساب + زر القائمة للهاتف -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-tealsoft-600 to-medical-600 hover:from-tealsoft-700 hover:to-medical-700 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>احجز عبر واتساب</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-medical-50 hover:text-medical-600">الرئيسية</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-medical-50 hover:text-medical-600">خدماتنا</a>
+            <a href="#before-after" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-medical-50 hover:text-medical-600">قبل وبعد</a>
+            <a href="#testimonials" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-medical-50 hover:text-medical-600">آراء المرضى</a>
+            <a href="#booking" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-medical-50 hover:text-medical-600">احجز موعدك</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-medical-50 hover:text-medical-600">تواصل معنا</a>
+            <a href="#booking" class="mobile-link mt-3 flex items-center justify-center gap-2 w-full bg-tealsoft-600 text-white font-bold py-3 rounded-xl shadow">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>احجز موعدك الآن عبر واتساب</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. الواجهة الرئيسية (Hero Section) ==================== -->
+        <section id="home" class="hero-gradient relative overflow-hidden pt-10 pb-16 lg:py-20">
+            <!-- عناصر زخرفية ناعمة في الخلفية -->
+            <div class="absolute top-0 left-0 w-72 h-72 bg-medical-100/60 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-tealsoft-100/60 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- النصوص الترحيبية -->
+                    <div class="lg:col-span-7 text-center lg:text-right order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-tealsoft-100 shadow-sm text-tealsoft-700 text-xs sm:text-sm font-bold mb-5">
+                            <span class="w-2 h-2 rounded-full bg-tealsoft-500 animate-ping"></span>
+                            رعاية طبية متكاملة لابتسامة مشرقة
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-snug mb-5">
+                            عيادة الدكتورة <span class="text-transparent bg-clip-text bg-gradient-to-l from-medical-600 to-tealsoft-600">ناديا نايف</span>
+                            <br class="hidden sm:block">
+                            لطب وتجميل الأسنان
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            نصنع لك ابتسامة تنبض بالحياة والثقة، باستخدام أحدث التقنيات العالمية في تجميل وزراعة الأسنان، ضمن بيئة هادئة ومعقمة بالكامل تضمن راحتك في كل زيارة.
+                        </p>
+
+                        <!-- أزرار الإجراء -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                            <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-medical-600 to-tealsoft-600 hover:from-medical-700 hover:to-tealsoft-700 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-regular fa-calendar-check text-lg"></i>
+                                <span>احجز موعدك الآن</span>
+                            </a>
+                            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold px-8 py-3.5 rounded-2xl shadow-sm transition-all">
+                                <i class="fa-solid fa-sparkles text-tealsoft-600"></i>
+                                <span>استكشف خدماتنا</span>
+                            </a>
+                        </div>
+
+                        <!-- شريط الإحصائيات والمميزات السريعة -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-slate-200/80 max-w-xl mx-auto lg:mx-0">
+                            <div class="bg-white/80 backdrop-blur rounded-2xl p-3 sm:p-4 border border-slate-100 shadow-sm text-center lg:text-right">
+                                <div class="text-medical-600 text-lg sm:text-xl font-extrabold">+10 سنوات</div>
+                                <div class="text-xs text-slate-500 font-medium mt-0.5">خبرة طبية متميزة</div>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur rounded-2xl p-3 sm:p-4 border border-slate-100 shadow-sm text-center lg:text-right">
+                                <div class="text-tealsoft-600 text-lg sm:text-xl font-extrabold">أحدث الأجهزة</div>
+                                <div class="text-xs text-slate-500 font-medium mt-0.5">تقنيات رقمية دقيقة</div>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur rounded-2xl p-3 sm:p-4 border border-slate-100 shadow-sm text-center lg:text-right">
+                                <div class="text-medical-600 text-lg sm:text-xl font-extrabold">تعقيم 100%</div>
+                                <div class="text-xs text-slate-500 font-medium mt-0.5">أعلى معايير الأمان</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- صورة الدكتورة ناديا نايف (ضع doctor.jpg في نفس مجلد الموقع) -->
+                    <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- إطار خلفي مائل عصري -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-medical-500/20 to-tealsoft-500/20 rounded-3xl transform rotate-3 scale-105"></div>
+                            
+                            <!-- حاوية الصورة -->
+                            <div class="relative bg-white p-3 rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+                                <img src="doctor.jpg" alt="الدكتورة ناديا نايف - طبيبة وتجميل أسنان" 
+                                     class="w-full h-[360px] sm:h-[420px] object-cover object-top rounded-2xl"
+                                     onerror="this.src='https://placehold.co/600x750/e0f2fe/0369a1?text=Dr.+Nadia+Nayef';">
+                                
+                                <!-- شارة تعريفية عائمة فوق الصورة -->
+                                <div class="absolute bottom-6 right-6 left-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-tealsoft-50 text-tealsoft-600 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-award text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-800 text-sm">د. ناديا نايف</h3>
+                                        <p class="text-xs text-slate-500">أخصائية طب وتجميل الأسنان</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. خدمات العيادة (Services Section) ==================== -->
+        <section id="services" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-tealsoft-600 font-bold text-sm tracking-wide bg-tealsoft-50 px-4 py-1.5 rounded-full">رعاية شاملة لأسنانك</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-4 mb-3">خدماتنا المتميزة</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">نقدم مجموعة متكاملة من العلاجات التجميلية والعلاجية بأعلى مستويات الدقة والراحة، مع خطة علاجية مخصصة لكل مريض.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    
+                    <!-- خدمة 1 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-100 hover:border-medical-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-medical-100 text-medical-600 group-hover:bg-medical-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">تجميل وابتسامة هوليود</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">تصميم ابتسامة طبيعية متناسقة مع ملامح الوجه باستخدام عدسات الإيماكس والفينير عالية الجودة.</p>
+                        <button type="button" onclick="selectService('تجميل وابتسامة هوليود')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-medical-200 text-medical-600 group-hover:bg-medical-600 group-hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذه الخدمة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- خدمة 2 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-100 hover:border-tealsoft-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-tealsoft-100 text-tealsoft-600 group-hover:bg-tealsoft-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">زراعة الأسنان الفورية</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">تعويض الأسنان المفقودة بزراعات عالمية موثوقة وبدون ألم، مع استعادة كاملة لوظيفة ومظهر الأسنان.</p>
+                        <button type="button" onclick="selectService('زراعة الأسنان الفورية')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-tealsoft-200 text-tealsoft-600 group-hover:bg-tealsoft-600 group-hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذه الخدمة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- خدمة 3 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-100 hover:border-medical-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-medical-100 text-medical-600 group-hover:bg-medical-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                            <i class="fa-solid fa-teeth"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">تقويم الأسنان الشفاف</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">تصحيح اصطفاف الأسنان باستخدام قوالب شفافة مريحة وغير مرئية تمنحك الثقة طوال فترة العلاج.</p>
+                        <button type="button" onclick="selectService('تقويم الأسنان الشفاف')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-medical-200 text-medical-600 group-hover:bg-medical-600 group-hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذه الخدمة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- خدمة 4 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-100 hover:border-tealsoft-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-tealsoft-100 text-tealsoft-600 group-hover:bg-tealsoft-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">تبييض وعلاج الأسنان</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">تبييض احترافي بالليزر وإزالة التصبغات والجير بأمان تام مع الحفاظ على صحة مينا الأسنان.</p>
+                        <button type="button" onclick="selectService('تبييض وعلاج الأسنان')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-tealsoft-200 text-tealsoft-600 group-hover:bg-tealsoft-600 group-hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذه الخدمة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- خدمة 5 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-100 hover:border-medical-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-medical-100 text-medical-600 group-hover:bg-medical-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">علاج العصب واللثة</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">علاج جذور الأسنان بأجهزة الروتاري الحديثة والتخدير الموضعي المريح للحفاظ على أسنانك الطبيعية.</p>
+                        <button type="button" onclick="selectService('علاج العصب واللثة')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-medical-200 text-medical-600 group-hover:bg-medical-600 group-hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذه الخدمة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- خدمة 6 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-100 hover:border-tealsoft-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-2xl bg-tealsoft-100 text-tealsoft-600 group-hover:bg-tealsoft-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                            <i class="fa-solid fa-child-reaching"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">طب أسنان الأطفال</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">تعامل لطيف ومخصص للأطفال لبناء علاقة إيجابية مع طبيب الأسنان وتوفير الحشوات الوقائية والفلورايد.</p>
+                        <button type="button" onclick="selectService('طب أسنان الأطفال')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-tealsoft-200 text-tealsoft-600 group-hover:bg-tealsoft-600 group-hover:text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <span>احجز هذه الخدمة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. قسم (قبل وبعد) التفاعلي ==================== -->
+        <section id="before-after" class="py-16 lg:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-medical-600 font-bold text-sm bg-medical-50 px-4 py-1.5 rounded-full border border-medical-100">نتائج حقيقية</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-4 mb-3">حالات قبل وبعد</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">اسحب الفاصل يميناً أو يساراً لمشاهدة الفرق الواضح في بعض حالات التجميل والتبييض في عيادتنا.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- الحالة الأولى -->
+                    <div class="bg-white p-4 rounded-3xl shadow-md border border-slate-100">
+                        <div class="ba-container h-64 sm:h-80" data-ba-slider>
+                            <!-- صورة بعد (الأساس) -->
+                            <img src="https://placehold.co/800x500/f0fdfa/0f766e?text=After+Treatment+(White+Smile)" alt="بعد العلاج" class="ba-image-after">
+                            <span class="absolute bottom-3 left-3 bg-tealsoft-600/90 text-white text-xs font-bold px-3 py-1 rounded-full z-10">بعد</span>
+                            
+                            <!-- صورة قبل (المغطاة) -->
+                            <div class="ba-image-before-wrapper">
+                                <img src="https://placehold.co/800x500/fef3c7/92400e?text=Before+Treatment" alt="قبل العلاج" class="ba-image-before">
+                                <span class="absolute bottom-3 right-3 bg-slate-800/80 text-white text-xs font-bold px-3 py-1 rounded-full z-10">قبل</span>
+                            </div>
+
+                            <!-- مقبض السحب -->
+                            <div class="ba-handle">
+                                <i class="fa-solid fa-arrows-left-right text-sm"></i>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="ba-slider-input" aria-label="قارن بين قبل وبعد">
+                        </div>
+                        <div class="pt-4 px-1 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-900">تجميل الأسنان بعدسات الفينير</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">إعادة تصميم الابتسامة بلون طبيعي ومتناسق</p>
+                            </div>
+                            <span class="text-xs font-bold text-tealsoft-600 bg-tealsoft-50 px-3 py-1 rounded-full">ابتسامة هوليود</span>
+                        </div>
+                    </div>
+
+                    <!-- الحالة الثانية -->
+                    <div class="bg-white p-4 rounded-3xl shadow-md border border-slate-100">
+                        <div class="ba-container h-64 sm:h-80" data-ba-slider>
+                            <!-- صورة بعد (الأساس) -->
+                            <img src="https://placehold.co/800x500/e0f2fe/0369a1?text=After+Whitening+(Bright+Smile)" alt="بعد التبييض" class="ba-image-after">
+                            <span class="absolute bottom-3 left-3 bg-medical-600/90 text-white text-xs font-bold px-3 py-1 rounded-full z-10">بعد</span>
+                            
+                            <!-- صورة قبل (المغطاة) -->
+                            <div class="ba-image-before-wrapper">
+                                <img src="https://placehold.co/800x500/e2e8f0/475569?text=Before+Whitening" alt="قبل التبييض" class="ba-image-before">
+                                <span class="absolute bottom-3 right-3 bg-slate-800/80 text-white text-xs font-bold px-3 py-1 rounded-full z-10">قبل</span>
+                            </div>
+
+                            <!-- مقبض السحب -->
+                            <div class="ba-handle">
+                                <i class="fa-solid fa-arrows-left-right text-sm"></i>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="ba-slider-input" aria-label="قارن بين قبل وبعد">
+                        </div>
+                        <div class="pt-4 px-1 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-900">تبييض الأسنان بالليزر</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">تفتيح عدة درجات خلال جلسة واحدة آمنة</p>
+                            </div>
+                            <span class="text-xs font-bold text-medical-600 bg-medical-50 px-3 py-1 rounded-full">تبييض ليزر</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. آراء المرضى (Testimonials) ==================== -->
+        <section id="testimonials" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-tealsoft-600 font-bold text-sm bg-tealsoft-50 px-4 py-1.5 rounded-full">ثقة مرضانا</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-4 mb-3">ماذا يقول مرضانا؟</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">نفخر بالابتسامات التي رسمناها والتجارب الإيجابية التي يشاركها معنا مرضانا الكرام.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    
+                    <!-- تقييم 1 -->
+                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                                "تجربة رائعة جداً بكل معنى الكلمة. الدكتورة ناديا لطيفة وصبورة وتشـرح كل خطوة قبل البدء. النتيجة النهائية لتبييض أسناني كانت فوق التوقعات!"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                            <div class="w-10 h-10 rounded-full bg-medical-100 text-medical-700 font-bold flex items-center justify-center">س</div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">سارة الأحمد</div>
+                                <div class="text-xs text-slate-500">تبييض وتنظيف أسنان</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تقييم 2 -->
+                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                                "كنت متخوفاً جداً من علاج العصب، لكن بفضل الله ثم يد الدكتورة ناديا الخفيفة لم أشعر بأي ألم يذكر. العيادة نظيفة جداً ومعقمة بشكل ممتاز."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                            <div class="w-10 h-10 rounded-full bg-tealsoft-100 text-tealsoft-700 font-bold flex items-center justify-center">م</div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">محمد العلي</div>
+                                <div class="text-xs text-slate-500">علاج عصب وحشوة تجميلية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تقييم 3 -->
+                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                                "تعامل الدكتورة مع ابنتي الصغيرة كان مذهلاً! كسرت حاجز الخوف من طبيب الأسنان وصارت تحب الزيارة. أنصح بالعيادة لكل عائلة."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                            <div class="w-10 h-10 rounded-full bg-medical-100 text-medical-700 font-bold flex items-center justify-center">ر</div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">رنا حسن</div>
+                                <div class="text-xs text-slate-500">طب أسنان الأطفال</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. نظام حجز المواعيد الذكي عبر واتساب ==================== -->
+        <section id="booking" class="py-16 lg:py-24 bg-gradient-to-br from-medical-50 via-white to-tealsoft-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                    <div class="bg-gradient-to-r from-medical-600 to-tealsoft-600 p-6 sm:p-8 text-center text-white">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">احجز موعدك بسهولة</h2>
+                        <p class="text-medical-50 text-sm sm:text-base">املأ البيانات التالية وسيتم تحويلك مباشرة إلى واتساب العيادة برسالة جاهزة ومنسقة لتأكيد موعدك.</p>
+                    </div>
+
+                    <form id="whatsapp-booking-form" class="p-6 sm:p-10 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            
+                            <!-- الاسم الكامل -->
+                            <div>
+                                <label for="patientName" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-user absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <input type="text" id="patientName" required placeholder="مثال: أحمد محمود"
+                                           class="w-full pr-11 pl-4 py-3 rounded-xl border border-slate-200 focus:border-tealsoft-500 focus:ring-2 focus:ring-tealsoft-200 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+
+                            <!-- رقم الهاتف -->
+                            <div>
+                                <label for="patientPhone" class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <input type="tel" id="patientPhone" required placeholder="مثال: 09XXXXXXXX"
+                                           class="w-full pr-11 pl-4 py-3 rounded-xl border border-slate-200 focus:border-tealsoft-500 focus:ring-2 focus:ring-tealsoft-200 outline-none transition-all text-sm text-right" dir="ltr">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            
+                            <!-- اختيار الخدمة -->
+                            <div class="sm:col-span-1">
+                                <label for="serviceSelect" class="block text-sm font-bold text-slate-700 mb-2">الخدمة المطلوبة <span class="text-rose-500">*</span></label>
+                                <select id="serviceSelect" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealsoft-500 focus:ring-2 focus:ring-tealsoft-200 outline-none transition-all text-sm bg-white">
+                                    <option value="استشارة عامة وكشف">استشارة عامة وكشف</option>
+                                    <option value="تجميل وابتسامة هوليود">تجميل وابتسامة هوليود</option>
+                                    <option value="زراعة الأسنان الفورية">زراعة الأسنان الفورية</option>
+                                    <option value="تقويم الأسنان الشفاف">تقويم الأسنان الشفاف</option>
+                                    <option value="تبييض وعلاج الأسنان">تبييض وعلاج الأسنان</option>
+                                    <option value="علاج العصب واللثة">علاج العصب واللثة</option>
+                                    <option value="طب أسنان الأطفال">طب أسنان الأطفال</option>
+                                </select>
+                            </div>
+
+                            <!-- التاريخ المفضل -->
+                            <div>
+                                <label for="bookingDate" class="block text-sm font-bold text-slate-700 mb-2">اليوم المفضل <span class="text-rose-500">*</span></label>
+                                <input type="date" id="bookingDate" required
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealsoft-500 focus:ring-2 focus:ring-tealsoft-200 outline-none transition-all text-sm bg-white">
+                            </div>
+
+                            <!-- الوقت المفضل -->
+                            <div>
+                                <label for="bookingTime" class="block text-sm font-bold text-slate-700 mb-2">الوقت المفضل <span class="text-rose-500">*</span></label>
+                                <select id="bookingTime" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealsoft-500 focus:ring-2 focus:ring-tealsoft-200 outline-none transition-all text-sm bg-white">
+                                    <option value="صباحاً (10:00 - 1:00)">صباحاً (10:00 - 1:00)</option>
+                                    <option value="ظهراً (1:00 - 4:00)">ظهراً (1:00 - 4:00)</option>
+                                    <option value="مساءً (4:00 - 7:00)">مساءً (4:00 - 7:00)</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- ملاحظات إضافية -->
+                        <div>
+                            <label for="notes" class="block text-sm font-bold text-slate-700 mb-2">ملاحظات إضافية (اختياري)</label>
+                            <textarea id="notes" rows="3" placeholder="هل تعاني من ألم حالي أو لديك أي استفسار قبل الزيارة؟"
+                                      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealsoft-500 focus:ring-2 focus:ring-tealsoft-200 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- زر التأكيد -->
+                        <button type="submit"
+                                class="w-full flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 text-base">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-clinic-skyLight text-clinic-teal flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-clinic-slate text-sm">العنوان</h4>
+                                <p class="text-slate-600 text-sm">سوريا - حلب - الجميلية</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-clinic-skyLight text-clinic-teal flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-clinic-slate text-sm">أوقات العمل</h4>
+                                <p class="text-slate-600 text-sm">السبت - الخميس: 10:00 صباحاً حتى 8:00 مساءً</p>
+                                <p class="text-rose-500 text-xs font-semibold">الجمعة: عطلة أسبوعية</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-clinic-skyLight text-clinic-teal flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone-volume text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-clinic-slate text-sm">رقم الهاتف / واتساب</h4>
+                                <a href="tel:+963934411248" dir="ltr" class="text-clinic-teal font-bold text-sm hover:underline">0934411248</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أيقونات التواصل الاجتماعي -->
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+                        <a href="#" aria-label="فيسبوك" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-clinic-teal text-slate-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="إنستغرام" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-clinic-teal text-slate-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/963934411248" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-[#25D366] text-slate-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خريطة Google Maps -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-2 shadow-card border border-slate-100 min-h-[340px] overflow-hidden">
+                    <iframe 
+                        title="موقع عيادة الدكتورة ناديا نايف - الجميلية، حلب"
+                        src="https://maps.google.com/maps?q=Al-Jamiliyah%20Aleppo%20Syria&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        class="w-full h-full min-h-[320px] rounded-2xl border-0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. التذييل (Footer)
+         ========================================== -->
+    <footer class="bg-clinic-slate text-slate-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white">عيادة الدكتورة ناديا نايف</span>
+                <span class="text-slate-500">|</span>
+                <span>لطب وتجميل الأسنان</span>
+            </div>
+            <div class="text-xs text-slate-400">
+                &copy; <span id="current-year"></span> جميع الحقوق محفوظة لعيادة الدكتورة ناديا نايف.
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم أسفل الشاشة -->
+    <a 
+        href="https://wa.me/963934411248?text=مرحباً%20عيادة%20الدكتورة%20ناديا%20نايف،%20أود%20الاستفسار%20عن%20حجز%20موعد." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="تواصل عبر واتساب"
+        class="whatsapp-float fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:bg-[#1ebe5a] transition-colors"
+    >
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- ==========================================
+         الأكواد التفاعلية (JavaScript)
+         ========================================== -->
+    <script>
+        // ===========================================================
+        // رقم واتساب العيادة (بصيغة دولية بدون + أو أصفار)
+        // ===========================================================
+        const CLINIC_WHATSAPP_NUMBER = "963934411248";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            const quickMsg = encodeURIComponent("مرحباً، أود الاستفسار عن المواعيد والخدمات في عيادة الدكتورة ناديا نايف.");
+            const quickUrl = `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${quickMsg}`;
+            document.getElementById("floating-whatsapp").href = quickUrl;
+            document.getElementById("footer-whatsapp-link").href = quickUrl;
+
+            // تعيين تاريخ اليوم كحد أدنى في حقل التاريخ
+            const dateInput = document.getElementById("bookingDate");
+            const today = new Date().toISOString().split("T")[0];
+            dateInput.min = today;
+            dateInput.value = today;
+
+            // تهيئة سلايدرات قبل وبعد
+            initBeforeAfterSliders();
+        });
+
+        // فتح وإغلاق قائمة الهاتف
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        // اختيار خدمة من البطاقات والنزول لنموذج الحجز تلقائياً
+        function selectService(serviceName) {
+            const selectEl = document.getElementById("serviceSelect");
+            selectEl.value = serviceName;
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+            selectEl.focus();
+        }
+
+        // إرسال نموذج الحجز إلى واتساب
+        document.getElementById("whatsapp-booking-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("patientName").value.trim();
+            const phone = document.getElementById("patientPhone").value.trim();
+            const service = document.getElementById("serviceSelect").value;
+            const date = document.getElementById("bookingDate").value;
+            const time = document.getElementById("bookingTime").value;
+            const notes = document.getElementById("notes").value.trim();
+
+            let message = `مرحباً، أود حجز موعد في *عيادة الدكتورة ناديا نايف*:\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📞 *رقم الهاتف:* ${phone}\n`;
+            message += `🦷 *الخدمة:* ${service}\n`;
+            message += `📅 *اليوم المفضل:* ${date}\n`;
+            message += `⏰ *الوقت المفضل:* ${time}\n`;
+            if (notes) {
+                message += `📝 *ملاحظات:* ${notes}\n`;
+            }
+
+            const whatsappUrl = `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, "_blank");
+        });
+
+        // منطق سلايدر المقارنة (قبل وبعد)
+        function initBeforeAfterSliders() {
+            const containers = document.querySelectorAll("[data-ba-slider]");
+            containers.forEach(container => {
+                const input = container.querySelector(".ba-slider-input");
+                const beforeWrapper = container.querySelector(".ba-image-before-wrapper");
+                const beforeImg = container.querySelector(".ba-image-before");
+                const handle = container.querySelector(".ba-handle");
+
+                const updateSlider = () => {
+                    const val = input.value;
+                    beforeWrapper.style.width = `${val}%`;
+                    handle.style.right = `${val}%`;
+                    // ضبط عرض صورة "قبل" ليطابق عرض الحاوية بالكامل
+                    beforeImg.style.width = `${container.offsetWidth}px`;
+                };
+
+                input.addEventListener("input", updateSlider);
+                window.addEventListener("resize", updateSlider);
+                updateSlider();
+            });
+        }
+    </script>
+</body>
+</html>
